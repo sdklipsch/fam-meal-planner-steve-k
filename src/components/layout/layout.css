@@ -1,0 +1,38 @@
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #173c34;
+    color: #FFFFFF;
+    min-height: 100vh;
+    flex-direction: column;
+    display: flex;
+    width: 250px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+header img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: 18px;
+}
+
+.header-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}

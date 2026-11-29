@@ -1,10 +1,12 @@
-import NavBar from './NavBar.jsx'
+import logo from '../../assets/fammeal-logo.png';
+import NavBar from './NavBar.jsx';
 
 const Header = () => {
     return (
         <header>
-            <div id="header-bar">
-                Fam-Meal Planner
+            <div className="header-bar">
+                <img src={logo} alt="Fam-meal Planner Logo"></img>
+                <h1>Fam-Meal Planner</h1>
             </div>
             <NavBar />
         </header>
