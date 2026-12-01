@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router'
 import Header from './components/layout/Header'
-import Home from './components/pages/Home'
-import BrowseMeals from './components/pages/BrowseMeals'
+import Home from './pages/Home'
+import BrowseMeals from './pages/BrowseMeals/BrowseMeals'
 import Footer from './components/layout/Footer'
 
 function App() {
