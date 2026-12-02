@@ -1,13 +1,25 @@
-import './App.css'
-import Footer from './components/layout/Footer'
+import { Routes, Route } from 'react-router'
 import Header from './components/layout/Header'
+import Home from './pages/Home'
+import BrowseMeals from './pages/BrowseMeals/BrowseMeals'
+import Footer from './components/layout/Footer'
 
 function App() {
 
   return (
     <>
+    <div className="app-layout">
       <Header />
+  
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/browsemeals" element={<BrowseMeals />} />
+        </Routes>
+      </main>
+    </div>
       <Footer />
+    
     </>
   )
 }
