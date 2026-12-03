@@ -1,0 +1,131 @@
+.recipe-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.recipe-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: #7b8580;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.recipe-back:hover {
+    color: #1f2a24;
+}
+
+/* Recipe Hero Section */
+
+.recipe-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 36px;
+    overflow: hidden;
+    background: #22332c;
+    min-height: 480px;
+}
+
+.recipe-hero__media {
+    position: relative;
+    min-height: 320px;
+}
+.recipe-hero__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.recipe-hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to bottom, rgba(0,0,0,0.3), transparent 40%, rgba(0,0,0,0.5));
+}
+.recipe-hero__pill,
+.recipe-hero__tags {
+    position: absolute;
+    z-index: 1;
+    left: 48px;
+}
+.recipe-hero__pill {
+    top: 48px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.recipe-hero__tags {
+    bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.recipe-hero__tags span {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(40, 36, 28, 0.75);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Recipe Hero Info Panel */
+
+.recipe-hero__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+    color: #ffffff;
+}
+.recipe-eyebrow {
+    margin: 0;
+    color: #e0b45c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.recipe-eyebrow--accent {
+    color: #c8704a;
+}
+
+.recipe-hero__info h1 {
+    margin: 16px 0 20px;
+    font-family: "PLayfair Display", Georgia, serif;
+    font-size: 44px;
+    line-height: 1.1;
+}
+.recipe-hero__desc {
+    margin: 0 0 32px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recipe-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+.recipe-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+}
