@@ -3,4 +3,5 @@ Importing all of my CSS files
 */
 @import url('./App.css');
 @import url('./components/layout/layout.css');
-@import url('./pages/BrowseMeals/BrowseMeals.css')
+@import url('./pages/BrowseMeals/BrowseMeals.css');
+@import url('./pages/RecipeDetails/RecipeDetails.css');
