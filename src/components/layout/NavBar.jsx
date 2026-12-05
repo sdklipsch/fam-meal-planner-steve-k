@@ -10,6 +10,9 @@ function NavBar() {
                 <li>
                     <Link className="link" to="/browsemeals">Browse Meals</Link>
                 </li>
+                <li>
+                    <Link className="link" to="/favorites">Favorites</Link>
+                </li>
             </ul>
         </nav>
     )

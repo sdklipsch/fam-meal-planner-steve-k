@@ -149,6 +149,10 @@
 .recipe-save:hover {
     background: #b5613d;
 }
+.recipe-save.is-saved {
+    background: #ffffff;
+    color: #c8704a;
+}
 
 /* Ingrident and Method Cards */
 .recipe-columns {
@@ -233,7 +237,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    backgaround: #22332c;
+    background: #22332c;
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;

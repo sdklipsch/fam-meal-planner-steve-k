@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
-import { ArrowLeft, Clock, Flame, Salad, Receipt, Heart } from "lucide-react" 
+import { ArrowLeft, Clock, Flame, Salad, Receipt, Heart } from "lucide-react"
+import { useFavorites } from "../../context/FavoritesContext";
 
 const params = new URLSearchParams({
     apiKey: import.meta.env.VITE_SPOONACULAR_API_KEY,
@@ -30,8 +31,12 @@ function RecipeDetail() {
         fetchRecipe();
     }, [id]);
 
+    const { isFavorite, toggleFavorite } = useFavorites();
+
     if (loading) return <p>Loading recipe...</p>;
     if (error) return <p>Something went wrong: {error}</p>
+
+    const favorited = isFavorite(recipe.id)
 
     const getNutrient = (name) =>
         recipe.nutrition?.nutrients.find((n) => n.name === name);
@@ -80,8 +85,12 @@ function RecipeDetail() {
                         ))}
                     </div>
 
-                    <button className="recipe-save">
-                        <Heart size={18} /> Save to favorites
+                    <button 
+                        className={`recipe-save ${favorited ? "is-saved" : ""}`}
+                        onClick={() => toggleFavorite(recipe)}
+                    >
+                        <Heart size={18} fill={favorited? "currentColor" : "none"} /> 
+                        {favorited ? "Save to favorites" : "Save to favorites"}
                     </button>
                 </div>
             </section>

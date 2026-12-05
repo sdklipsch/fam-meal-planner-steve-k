@@ -106,6 +106,30 @@ footer {
     font-weight: 600;
 }
 
+/* Meal Card Favorite Button */
+.mea-card__fav {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f1a14;
+    cursor: pointer;
+    transition: transform 0.15s, color 0.15s;
+}
+.meal-card__fav:hover {
+    transform: scale(1.00);
+}
+.meal-card__fav.is-active {
+    color: #c8704a;
+}
+
 /* Meal Card Body CSS */
 .meal-card__body {
     padding: 20px

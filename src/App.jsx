@@ -3,6 +3,7 @@ import Header from './components/layout/Header'
 import Home from './pages/Home'
 import BrowseMeals from './pages/BrowseMeals/BrowseMeals'
 import RecipeDetail from './pages/RecipeDetails/RecipeDetail'
+import Favorites from "./pages/Favorites"
 import Footer from './components/layout/Footer'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/browsemeals" element={<BrowseMeals />} />
           <Route path="/recipe/:id" element={<RecipeDetail />} />
+          <Route path="/favorites" element={<Favorites />} />
         </Routes>
       </main>
     </div>
