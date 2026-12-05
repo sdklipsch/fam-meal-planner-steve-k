@@ -106,6 +106,36 @@ footer {
     font-weight: 600;
 }
 
+/* Meal Card Favorite Button */
+.meal-card__fav {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    color: #1f1a14;
+    cursor: pointer;
+    transition: transform 0.15s, color 0.15s, background 0.15s;
+}
+.meal-card__fav:hover {
+    transform: scale(1.08);
+}
+.meal-card__fav.is-active {
+    color: #c8704a;
+}
+
+.meal-card__fav:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
 /* Meal Card Body CSS */
 .meal-card__body {
     padding: 20px

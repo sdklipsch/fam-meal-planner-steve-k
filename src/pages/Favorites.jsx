@@ -1,0 +1,27 @@
+import { Link } from "react-router";
+import { useFavorites } from "../context/FavoritesContext";
+import MealCard from "../components/layout/MealCard";
+
+function Favorites() {
+    const { favorites } = useFavorites();
+
+    return (
+        <div>
+            <h1>Your favorites</h1>
+            {favorites.length === 0 ? (
+                <p>
+                    You haven't favorited any meals yet.{" "}
+                    <Link to="/browsemeals">Browse meals</Link>
+                </p>
+            ): (
+                <div className="meal-grid">
+                    {favorites.map((meal) => (
+                        <MealCard key={meal.id} meal={meal} />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default Favorites;

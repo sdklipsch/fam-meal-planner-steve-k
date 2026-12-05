@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { Clock, ArrowUpRight } from "lucide-react";
+import { Clock, ArrowUpRight, Heart } from "lucide-react";
+import { useFavorites } from "../../context/FavoritesContext";
 
 function MealCard({ meal }) {
     const getNutrients = (name) => meal.nutrition?.nutrients.find((n) => n.name === name);
@@ -8,14 +9,32 @@ function MealCard({ meal }) {
     const protein = getNutrients("Protein");
     const category = meal.dishTypes?.[0];
 
+    const { isFavorite, toggleFavorite } = useFavorites();
+    const favorited = isFavorite(meal.id);
+
+    const handleFavorite = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(meal);
+    };
+
     return (
         <Link to={`/recipe/${meal.id}`} className="meal-card">
             <div className="meal-card__media">
                 <img src={meal.image} alt={meal.title} />
                 {category && <span className="meal-card__pill">{category}</span>}
+                <button type="button" 
+                    className={`meal-card__fav ${favorited ? "is-active" : ""}`} 
+                    onClick={handleFavorite}
+                    aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
+                    aria-pressed={favorited}
+                >
+                    <Heart size={18} fill={favorited ? "currentColor" : "none"} />
+                </button>
                 <span className="meal-card__time">
                     <Clock size={12} /> {meal.readyInMinutes} min
                 </span>
+                
             </div>
 
             <div className="meal-card__body">
