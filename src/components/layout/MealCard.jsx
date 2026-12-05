@@ -23,9 +23,6 @@ function MealCard({ meal }) {
             <div className="meal-card__media">
                 <img src={meal.image} alt={meal.title} />
                 {category && <span className="meal-card__pill">{category}</span>}
-                <span className="meal-card__time">
-                    <Clock size={12} /> {meal.readyInMinutes} min
-                </span>
                 <button type="button" 
                     className={`meal-card__fav ${favorited ? "is-active" : ""}`} 
                     onClick={handleFavorite}
@@ -34,6 +31,10 @@ function MealCard({ meal }) {
                 >
                     <Heart size={18} fill={favorited ? "currentColor" : "none"} />
                 </button>
+                <span className="meal-card__time">
+                    <Clock size={12} /> {meal.readyInMinutes} min
+                </span>
+                
             </div>
 
             <div className="meal-card__body">
