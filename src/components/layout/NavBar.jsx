@@ -1,19 +1,24 @@
-import { Link } from 'react-router'
+import { NavLink } from 'react-router'
+import { House, Search, Heart, CalendarDays, ShoppingBasket } from "lucide-react";
+
 
 function NavBar() {
     return (
-        <nav>
-            <ul>
-                <li>
-                    <Link className="link" to="/">Home</Link>
-                </li>
-                <li>
-                    <Link className="link" to="/browsemeals">Browse Meals</Link>
-                </li>
-                <li>
-                    <Link className="link" to="/favorites">Favorites</Link>
-                </li>
-            </ul>
+        <nav className="sidebar-nav">
+            <NavLink to="/" className="sidebar-link">
+                <House size={20} />
+                <span>Home</span>
+            </NavLink>
+
+            <NavLink to="/browsemeals" className="sidebar-link">
+                <Search size={20} />
+                <span>Discover</span>
+            </NavLink>
+
+            <NavLink to="/favorites" className="sidebar-link">
+                <Heart size={20} />
+                <span>Favorites</span>
+            </NavLink>
         </nav>
     )
 }
