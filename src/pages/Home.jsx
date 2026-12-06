@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useProfile } from "../context/ProfileContext";
+import { ArrowRight } from "lucide-react";
 
 const ACTIVITY_LEVELS = [
     { value: 1.2, label: "Sedentary (little or no exercise)" },
@@ -43,6 +44,7 @@ function Home() {
     return (
         <div className="home">
             <section className="home-hero">
+                <p className="home-hero__eyebrow">Welcome</p>
                 <h1>{profile?.name ? `Welcome back, ${profile.name}.` : "Delicious meals with the math already done."}</h1>
                 <p>Tell us a little about you and we'll size every recipe to your needs.</p>
             </section>
@@ -93,7 +95,7 @@ function Home() {
                     </select>
                 </label>
 
-                <button type="submit" className="profile-form__submit">Save my profile</button>
+                <button type="submit" className="profile-form__submit">Save my profile <ArrowRight size={18} /></button>
             </form>
 
             {targets && (
