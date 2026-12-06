@@ -5,7 +5,7 @@ export function calculateTargets({ age, heightFt, heightIn, weightLb, sex, activ
     const kg = weightLb * 0.45359237;
     const cm = (heightFt * 12 + heightIn) * 2.54;
 
-    constOffset = sex === "male" ? 5 : sex === "female" ? -161 : -78;
+    const sexOffset = sex === "male" ? 5 : sex === "female" ? -161 : -78;
     const bmr = 10 * kg + 6.25 * cm - 5 * age + sexOffset;
 
     const dailyCalories = Math.round(bmr * activity);

@@ -24,7 +24,7 @@ function Home() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setForm((prev) = ({ ...prev, [name]: value }));
+        setForm((prev) => ({ ...prev, [name]: value }));
     };
 
     const handleSubmit = (e) => {
@@ -65,7 +65,7 @@ function Home() {
                     </label>
                     <label>
                         (in)
-                        <input type="number" name="heightIn" min="0" max="11" value={form.heighIn} onChange={handleChange} />
+                        <input type="number" name="heightIn" min="0" max="11" value={form.heightIn} onChange={handleChange} />
                     </label>
                 </div>
 

@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { ArrowLeft, Clock, Flame, Salad, Receipt, Heart } from "lucide-react"
 import { useFavorites } from "../../context/FavoritesContext";
-import { useProfile } from "../context/ProfileContext";
-import { recommendedServings } from "../utils/nutrition"
+import { useProfile } from "../../context/ProfileContext";
+import { recommendedServings } from "../../utils/nutrition"
 
 const params = new URLSearchParams({
     apiKey: import.meta.env.VITE_SPOONACULAR_API_KEY,
