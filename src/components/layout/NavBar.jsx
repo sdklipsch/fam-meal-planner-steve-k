@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router'
-import { House, Search, Heart, CalendarDays, ShoppingBasket } from "lucide-react";
+import { House, Search, Heart, CalendarDays, ShoppingBasket, Info } from "lucide-react";
 
 
 function NavBar() {
@@ -18,6 +18,11 @@ function NavBar() {
             <NavLink to="/favorites" className="sidebar-link">
                 <Heart size={20} />
                 <span>Favorites</span>
+            </NavLink>
+
+            <NavLink to="/aboutpage" className="sidebar-link">
+                <Info size={20} />
+                <span>About</span>
             </NavLink>
         </nav>
     )
