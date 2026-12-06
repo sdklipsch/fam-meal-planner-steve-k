@@ -32,7 +32,7 @@ function Home() {
         setProfile({
             name: form.name.trim(),
             age: Number(form.age),
-            heightFt: Number(form.heightFt);
+            heightFt: Number(form.heightFt),
             heightIn: Number(form.heightIn || 0),
             weightLb: Number(form.weightLb),
             sex: form.sex,

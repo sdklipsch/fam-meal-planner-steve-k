@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { ArrowLeft, Clock, Flame, Salad, Receipt, Heart } from "lucide-react"
 import { useFavorites } from "../../context/FavoritesContext";
+import { useProfile } from "../context/ProfileContext";
+import { recommendedServings } from "../utils/nutrition"
 
 const params = new URLSearchParams({
     apiKey: import.meta.env.VITE_SPOONACULAR_API_KEY,
@@ -32,6 +34,7 @@ function RecipeDetail() {
     }, [id]);
 
     const { isFavorite, toggleFavorite } = useFavorites();
+    const  { targets } = useProfile();
 
     if (loading) return <p>Loading recipe...</p>;
     if (error) return <p>Something went wrong: {error}</p>
@@ -46,6 +49,17 @@ function RecipeDetail() {
     const category = recipe.dishTypes?.[0];
     const tags = recipe.diets?.slice(0, 2) ?? [];
     const steps = recipe.analyzedInstructions?.[0]?.steps ?? [];
+
+    // Calculate the Servings, Calories and Protein
+
+    const servings = targets
+      ? recommendedServings(calories?.amount, targets.mealCalories)
+      : recipe.servings;
+    
+    const scale = servings / recipe.servings;
+
+    const protionCalories = calories ? Math.round(calories.amount * servings) : null;
+    const protionProtein = protein ? Math.round(protein.amount * servings) : null;
 
     const stats = [
         { icon: <Clock size={16} />, value: `${recipe.readyInMinutes} min`, label: "Total"},
@@ -100,13 +114,13 @@ function RecipeDetail() {
                     <p className="recipe-eyebrow recipe-eyebrow-accent">Ingredients</p>
                     <div className="recipe-card__head">
                         <h2>What you'll need</h2>
-                        <span>{recipe.servings} servings</span>
+                        <span>{targets ? `${servings} servings for you`: `${recipe.servings} servings`}</span>
                     </div>
                     <ul className="ingredient-list">
                         {recipe.extendedIngredients.map((ing, i) => (
                             <li key={`${ing.id}-${i}`}>
                                 <span className="ingrident-list__name">{ing.name}</span>
-                                <span className="ingredient-list__amount">{Math.round(ing.amount * 100) / 100} {ing.unit}</span>
+                                <span className="ingredient-list__amount">{Math.round(ing.amount * scale * 100) / 100} {ing.unit}</span>
                             </li>
                         ))}
                     </ul>
