@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import BrowseMeals from './pages/BrowseMeals/BrowseMeals'
 import RecipeDetail from './pages/RecipeDetails/RecipeDetail'
 import Favorites from "./pages/Favorites"
+import WeeklyPlan from "./pages/WeeklyPlan"
 import AboutPage from "./pages/AboutPage"
 import Footer from './components/layout/Footer'
 
@@ -20,6 +21,7 @@ function App() {
           <Route path="/browsemeals" element={<BrowseMeals />} />
           <Route path="/recipe/:id" element={<RecipeDetail />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/weekly-plan" element={<WeeklyPlan />} />
           <Route path="/aboutpage" element={<AboutPage />} />
         </Routes>
       </main>
