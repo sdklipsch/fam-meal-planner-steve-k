@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { FavoritesProvider } from "./context/FavoritesContext"
 import { ProfileProvider } from "./context/ProfileContext"
+import { PlanProvider } from "./context/PlanContext"
 import './index.css'
 import App from './App.jsx'
 
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <FavoritesProvider>
         <ProfileProvider>
-          <App />
+          <PlanProvider>
+            <App />
+          </PlanProvider>
         </ProfileProvider>
       </FavoritesProvider>
     </BrowserRouter>

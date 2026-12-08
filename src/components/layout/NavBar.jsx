@@ -20,6 +20,11 @@ function NavBar() {
                 <span>Favorites</span>
             </NavLink>
 
+            <NavLink to="/weekly-plan" className="sidebar-link">
+                <CalendarDays size={20} />
+                <span>Weekly Planner</span>
+            </NavLink>
+
             <NavLink to="/aboutpage" className="sidebar-link">
                 <Info size={20} />
                 <span>About</span>
