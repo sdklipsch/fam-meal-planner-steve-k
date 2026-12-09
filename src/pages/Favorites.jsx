@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useFavorites } from "../context/FavoritesContext";
 import MealCard from "../components/layout/MealCard";
+import BudgetTracker from "../components/BudgetTracker"
 
 function Favorites() {
     const { favorites } = useFavorites();
@@ -8,6 +9,7 @@ function Favorites() {
     return (
         <div>
             <h1>Your favorites</h1>
+            <BudgetTracker />
             {favorites.length === 0 ? (
                 <p>
                     You haven't favorited any meals yet.{" "}

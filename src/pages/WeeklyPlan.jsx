@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useFavorites } from "../context/FavoritesContext";
 import { usePlan } from "../context/PlanContext";
 import { DAYS, SLOTS, slotKey } from "../utils/planner";
+import BudgetTracker from "../components/BudgetTracker";
 
 function PlanSlot({ label, value, favorites, onChange }) {
     // keep a meal selectable even if it is unfavorited later so the slot isn't broken
@@ -53,6 +54,8 @@ function WeeklyPlan() {
                     Clear plan
                 </button>
             </header>
+
+            <BudgetTracker />
 
             {favorites.length === 0 && (
                 <p className="planner__emtpy">

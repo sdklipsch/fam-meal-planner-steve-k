@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import MealCard from '../../components/layout/MealCard'
+import MealCard from '../../components/layout/MealCard';
+import BudgetTracker from "../../components/BudgetTracker";
 
 const params = new URLSearchParams({
     apiKey: import.meta.env.VITE_SPOONACULAR_API_KEY,
@@ -39,6 +40,8 @@ function BrowseMeals() {
     return (
         <div>
             <h1>Browse Meals</h1>
+
+            <BudgetTracker />
 
             <div className="meal-grid">
                 {meals.map((meal) => (

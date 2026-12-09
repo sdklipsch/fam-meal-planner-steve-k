@@ -27,7 +27,7 @@ export function recommendedServings(recipeCaloriesPerServing, mealCalories) {
 }
 
 export function getNutrients (meal, name) {
-    return meal.nutrition?.nutrients?.fing((n) => n.name === name)?.amount ?? null;
+    return meal.nutrition?.nutrients?.find((n) => n.name === name)?.amount ?? null;
 }
 
 // servings the user should eat - default to 1 if no info
