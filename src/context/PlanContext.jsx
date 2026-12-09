@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const PlanContext = createContext(null);
 const STORAGE_KEY = "weeklyPlan";
+const BUDGET_KEY = "weeklyBudget";
 
 export function PlanProvider({ children }) {
     const [plan, setPlan] = useState(() => {
@@ -32,8 +33,25 @@ export function PlanProvider({ children }) {
 
     const clearPlan = () => setPlan({});
 
+    const [budget, setBudget] = useState(() => {
+        try {
+            const saved = localStorage.getItem(BUDGET_KEY);
+            return saved ? Number(saved) : 0;
+        } catch {
+            return 0;
+        }
+    });
+
+    useEffect(() => {
+        try {
+            localStorage.setItem[BUDGET_KEY, String(budget)];
+        } catch (err) {
+            console.log(err);
+        }
+    }, [budget]);
+
     return (
-        <PlanContext.Provider value={{ plan, setMeal, clearPlan }}>
+        <PlanContext.Provider value={{ plan, setMeal, clearPlan, budget, setBudget }}>
             {children}
         </PlanContext.Provider>
     );

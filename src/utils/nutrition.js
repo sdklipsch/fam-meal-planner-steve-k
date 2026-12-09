@@ -25,3 +25,20 @@ export function recommendedServings(recipeCaloriesPerServing, mealCalories) {
     const raw = mealCalories / recipeCaloriesPerServing;
     return Math.max(0.5, Math.round(raw * 2) / 2);
 }
+
+export function getNutrients (meal, name) {
+    return meal.nutrition?.nutrients?.find((n) => n.name === name)?.amount ?? null;
+}
+
+// servings the user should eat - default to 1 if no info
+
+export function servingsFor(meal, targets) {
+    if (!targets) return 1;
+    return recommendedServings(getNutrients(meal, "Calories"), targets.mealCalories);
+};
+
+// divide price per serving by 100 since it is in cents and then multiply by the  user's recommended servings
+
+export function costFor(meal, targets) {
+    return (meal.pricePerServing / 100) * servingsFor(meal, targets);
+}
