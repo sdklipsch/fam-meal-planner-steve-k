@@ -230,6 +230,7 @@ body {
     font-family: "Playfair Display", Georgia, serif;
     font-size: 40px;
     color: var(--ink);
+    margin-bottom: 20px;
 }
 .planner__clear {
     padding: 10px 18px;
@@ -377,4 +378,144 @@ body {
     color: #4d5a53;
     font-size: 17px;
     line-height: 1.8;
+}
+
+/* Budget Tracker CSS */
+.budget {
+    margin-bottom: 28px;
+    padding: 24px 28px;
+    border-radius: 28px;
+    background: #1f3329;
+    color: #ffffff
+}
+.budget__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.budget__eyebrow {
+    margin: 0;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+.budget__edit {
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.budget__edit:hover {
+    color: #ffffff;
+}
+
+.budget__amount {
+    margin: 12px 0 16px;
+    font-family: "Playfair DIsplay", Georgia, serif;
+    font-size: 36px;
+}
+.budget__amount span {
+    color: rgba(255, 255, 255, 0.55);
+    font-family: inherit;
+    font-size: 18px;
+}
+
+.budget__bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hudden;
+}
+.budget__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--coral);
+    transition: width 0.3s ease;
+}
+.budget.is-over .budget__fill {
+    background: #e5533d;
+}
+.budget.is-over .budget__note {
+    color: #ffb3a5;
+}
+
+.budget__note {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+}
+.budget__hint {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+}
+.budget__hint a {
+    color: #ffffff;
+}
+
+/* Budget Goal form */
+.budget__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 14px;
+}
+.budget__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.budget__input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.budget__input input {
+    width: 110px;
+    padding: 14px 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 18px;
+}
+.budget__input input:focus {
+    outline: none;
+}
+.budget__form button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 16px;
+    background: var(--coral);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.page-top {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 380px);
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 32px;
+}
+.page-top .budget {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .page-top {
+        grid-template-columns: 1fr;
+    }
 }

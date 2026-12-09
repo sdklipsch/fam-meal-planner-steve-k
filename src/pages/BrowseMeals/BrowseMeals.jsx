@@ -39,10 +39,14 @@ function BrowseMeals() {
     
     return (
         <div>
-            <h1>Browse Meals</h1>
-
-            <BudgetTracker />
-
+            <div className="page-top">
+                <div>
+                    <h1>Browse Meals</h1>
+                    <p>Compare nutrition and cost at a glance, then save your favorites for the week.</p>
+                </div>
+                <BudgetTracker />
+            </div>
+            
             <div className="meal-grid">
                 {meals.map((meal) => (
                     <MealCard key={meal.id} meal={meal} />

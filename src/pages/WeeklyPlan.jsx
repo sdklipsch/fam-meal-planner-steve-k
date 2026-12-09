@@ -45,17 +45,16 @@ function WeeklyPlan() {
 
     return (
         <div className="planner">
-            <header className="planner__header">
+            <div className="page-top">
                 <div>
                     <p className="planner__eyebrow">Weekly plan</p>
                     <h1>Your week, mapped out.</h1>
+                    <button type="button" className="planner__clear" onClick={clearPlan}>
+                        Clear plan
+                    </button>
                 </div>
-                <button type="button" className="planner__clear" onClick={clearPlan}>
-                    Clear plan
-                </button>
-            </header>
-
             <BudgetTracker />
+            </div>
 
             {favorites.length === 0 && (
                 <p className="planner__emtpy">
