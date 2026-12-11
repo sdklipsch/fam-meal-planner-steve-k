@@ -514,6 +514,13 @@ body {
     margin-bottom: 0;
 }
 
+/* Form error */
+.field-error {
+    color: #c0392b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
 @media (max-width: 900px) {
     .page-top {
         grid-template-columns: 1fr;

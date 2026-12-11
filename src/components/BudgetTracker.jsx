@@ -9,6 +9,7 @@ function BudgetTracker() {
     const { targets } = useProfile();
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
+    const [error, setError] = useState("");
     
     const meals = Object.values(plan)
     const spent = meals.reduce((sum, meal)=> sum + costFor(meal, targets), 0);
@@ -24,7 +25,12 @@ function BudgetTracker() {
     const handleSave = (e) => {
         e.preventDefault();
         const value = Number(draft);
-        if (value > 0) setBudget(value);
+        if (!(value > 0)) {
+            setError("Enter an amount greater than $0");
+            return
+        }
+        setError("");
+        setBudget(value);
         setEditing(false);
     };
 
@@ -46,6 +52,7 @@ function BudgetTracker() {
                               placeholder="100"
                               required
                             />
+                            {error && <span className="field-error">{error}</span>}
                         </div>
                     </label>
                     <button type="submit">Save goal</button>
