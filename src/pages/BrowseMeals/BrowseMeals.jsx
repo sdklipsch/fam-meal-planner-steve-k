@@ -4,9 +4,12 @@ import BudgetTracker from "../../components/BudgetTracker";
 
 const PAGE_SIZE = 12;
 
-const DIETS = ["Gluten Free", "Vegetarian", "Lacto-Vegetarian", "Ovo-Vegetarian", "Vegan", "Pescetarian", "Paleo", "Primal", "Low FODMAP", "Whole30",];
+const DIETS = [
+    "Gluten Free", "Vegetarian", "Lacto-Vegetarian", "Ovo-Vegetarian", 
+    "Vegan", "Pescetarian", "Paleo", "Primal", "Low FODMAP", "Whole30",
+];
 
-async function fetchMeals(diet, offest) {
+async function fetchMeals(diet, offset) {
     const params = new URLSearchParams({
         apiKey: import.meta.env.VITE_SPOONACULAR_API_KEY,
         number: PAGE_SIZE,
@@ -23,8 +26,6 @@ if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 return response.json();
 }
 
-
-
 function BrowseMeals() {
     const [meals, setMeals] = useState ([]);
     const [total, setTotal] = useState(0);
@@ -34,19 +35,22 @@ function BrowseMeals() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        console.log("effect running diet =", diet);
         let cancelled = false;
         setLoading(true);
         setError(null);
 
         fetchMeals(diet, 0)
             .then((data) => {
+                console.log("response:", data)
                 if (cancelled) return;
                 setMeals(data.results);
                 setTotal(data.totalResults);
             })
-            .catch((err) => !cancelled && setError(err.messgage))
+            .catch((err) => !cancelled && setError(err.message))
             .finally(() => !cancelled && setLoading(false));
-
+        
+            return () => { cancelled = true; };
     }, [diet]);
 
     const handleLoadMore = async () => {
