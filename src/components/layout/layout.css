@@ -177,6 +177,9 @@ footer {
 .meal-card__fav.is-active {
     color: #c8704a;
 }
+.meal-card__fav.is-active svg {
+    animation: heart-pop 0.3s ease;
+}
 
 .meal-card__fav:focus-visible {
     outline: 2px solid #ffffff;
@@ -271,4 +274,10 @@ footer {
 @keyframes fade-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
+}
+
+@keyframes heart-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
 }
