@@ -35,14 +35,12 @@ function BrowseMeals() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        console.log("effect running diet =", diet);
         let cancelled = false;
         setLoading(true);
         setError(null);
 
         fetchMeals(diet, 0)
             .then((data) => {
-                console.log("response:", data)
                 if (cancelled) return;
                 setMeals(data.results);
                 setTotal(data.totalResults);
