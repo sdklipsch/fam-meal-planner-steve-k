@@ -26,9 +26,9 @@ function App() {
         </Routes>
       </main>
     </div>
-      <Footer />
-    
-    </>
+  
+  <Footer />
+  </>
   )
 }
 
