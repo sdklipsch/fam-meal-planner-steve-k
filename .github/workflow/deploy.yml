@@ -21,7 +21,7 @@ jobs:
     run-on: ubuntu-latest
     steps:
       - name: Check out the code
-        uses: actions/checlout@v7
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
