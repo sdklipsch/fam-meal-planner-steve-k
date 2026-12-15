@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -34,6 +34,8 @@ jobs:
       
       - name: Build the site
         runs: npm run build
+        env:
+          VITE_SPOONACULAR_API_KEY: ${{ secrets.VITE_SPOONACULAR_API_KEY }}
 
       - name: Add SPA fallback page
         run: cp dist/index.html dist/404.html
@@ -48,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.ouputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub pages
         id: deployment
